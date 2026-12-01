@@ -1,0 +1,36 @@
+.perfil-page {
+  padding: 2rem 1rem;
+}
+
+.perfil-card {
+  max-width: 520px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-pop);
+  text-align: center;
+}
+
+.perfil-card h2 {
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.perfil-welcome {
+  font-size: 1.15rem;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.perfil-role {
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+
+.perfil-role span {
+  color: var(--text);
+  font-weight: 600;
+  text-transform: uppercase;
+}

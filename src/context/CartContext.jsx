@@ -1,6 +1,7 @@
 import { createContext, useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getFinalPrice } from "../utils/price";
+import { createOrder } from "../services/ordersService";
 
 /* -------------------------------------------------------------------------- */
 /*                              CREAMOS CONTEXTO                              */
@@ -10,6 +11,7 @@ const CartContext = createContext();
 /* -------------------------------------------------------------------------- */
 /*                                 CUSTOM HOOK                                */
 /* -------------------------------------------------------------------------- */
+// eslint-disable-next-line react-refresh/only-export-components
 export const useCart = () => {
   const context = useContext(CartContext);
 
@@ -65,10 +67,28 @@ export const CartProvider = ({ children }) => {
   };
 
   //Checkout
-  const checkout = () => {
-    alert("Su compra ha sido realizada 🎉");
-    clearCart();
-    navigate("/");
+  const checkout = async () => {
+    try {
+      const orderItems = cart.map((element) => ({
+        id: element.id,
+        title: element.title,
+        price: Number(element.price || 0),
+        discountPercent: Number(element.discountPercent || 0),
+        finalPrice: getFinalPrice(element),
+      }));
+
+      const orderId = await createOrder({
+        items: orderItems,
+        total: getCartTotal(),
+      });
+
+      alert(`Su compra ha sido realizada 🎉 (Orden #${orderId})`);
+      clearCart();
+      navigate("/");
+    } catch (error) {
+      console.error("Error al procesar la compra:", error);
+      alert("No se pudo registrar la orden de compra. Intentá nuevamente.");
+    }
   };
 
   const values = {

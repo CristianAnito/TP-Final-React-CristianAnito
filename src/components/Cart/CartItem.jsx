@@ -8,6 +8,7 @@ export const CartItem = ({ item }) => {
     <Item {...item}>
       <button
         className="btn bg-delete primary"
+        aria-label={`Eliminar ${item.title} del carrito`}
         onClick={() => removeItem(item.id)}
       >
         Eliminar

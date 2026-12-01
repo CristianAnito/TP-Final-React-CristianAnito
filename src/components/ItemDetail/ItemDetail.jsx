@@ -8,7 +8,11 @@ export const ItemDetail = ({ item }) => {
   return (
     <div className="detail-wrapper">
       <Item {...item}>
-        <button className="btn bg-primary primary" onClick={() => addItem(item)}>
+        <button
+          className="btn bg-primary primary"
+          aria-label={`Agregar ${item.title} al carrito`}
+          onClick={() => addItem(item)}
+        >
           Agregar al carrito
         </button>
       </Item>

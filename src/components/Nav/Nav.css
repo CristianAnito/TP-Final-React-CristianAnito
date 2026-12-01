@@ -61,3 +61,28 @@
   outline: none;
   box-shadow: var(--focus-ring);
 }
+
+.site-header .nav-user {
+  padding: 0 var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.site-header .nav-logout-btn {
+  min-height: 36px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.site-header .nav-logout-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
