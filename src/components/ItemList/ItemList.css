@@ -12,3 +12,9 @@
   outline: none;
   box-shadow: var(--focus-ring);
 }
+
+.item-view-btn {
+  width: 100%;
+  text-align: center;
+  margin-top: auto;
+}

@@ -16,7 +16,7 @@ const PRODUCTOS_POR_PAGINA = 6;
 export const ItemListContainer = () => {
   const [initialGames, setInitialGames] = useState([]);
   const [initialLastVisible, setInitialLastVisible] = useState(null);
-  const [extraGames, setExtraGames] = useState([]);
+  const [extraPages, setExtraPages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [lastVisible, setLastVisible] = useState(null);
@@ -54,7 +54,12 @@ export const ItemListContainer = () => {
         hasMore: more,
       } = await getMoreProducts(lastVisible, PRODUCTOS_POR_PAGINA);
 
-      setExtraGames((prev) => [...prev, ...products]);
+      if (products.length > 0) {
+        setExtraPages((prev) => [
+          ...prev,
+          { items: products, lastVisible: nextLastDoc },
+        ]);
+      }
       setLastVisible(nextLastDoc);
       setHasMore(more);
     } catch (err) {
@@ -65,10 +70,17 @@ export const ItemListContainer = () => {
   };
 
   const handleShowLess = () => {
-    setExtraGames([]);
-    setLastVisible(initialLastVisible);
-    setHasMore(initialGames.length === PRODUCTOS_POR_PAGINA);
-    window.scrollTo(0, 0);
+    if (!extraPages.length) return;
+
+    const nextPages = extraPages.slice(0, -1);
+    const previousLastDoc =
+      nextPages.length > 0
+        ? nextPages[nextPages.length - 1].lastVisible
+        : initialLastVisible;
+
+    setExtraPages(nextPages);
+    setLastVisible(previousLastDoc);
+    setHasMore(true);
   };
 
   if (loading) {
@@ -79,6 +91,7 @@ export const ItemListContainer = () => {
     return <p>Error: {error}</p>;
   }
 
+  const extraGames = extraPages.flatMap((page) => page.items);
   const games = [...initialGames, ...extraGames];
   const filteredGames = games.filter((game) =>
     game.title?.toLowerCase().includes(busqueda.toLowerCase())
@@ -115,7 +128,7 @@ export const ItemListContainer = () => {
       <ItemList games={filteredGames} />
 
       <div className="d-flex justify-content-center align-items-center gap-2 mt-4 flex-wrap">
-        {extraGames.length > 0 && (
+        {extraPages.length > 0 && (
           <Button variant="secondary" onClick={handleShowLess}>
             Ver menos
           </Button>

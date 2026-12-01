@@ -31,7 +31,9 @@ export const Nav = () => {
             <li>
               <Link to="/perfil">Mi perfil</Link>
             </li>
-            <li className="nav-user">¡Hola, {user.email}!</li>
+            <li className="nav-user">
+              ¡Hola, {user.username || user.email}!
+            </li>
             <li>
               <button
                 type="button"

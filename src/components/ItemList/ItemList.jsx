@@ -20,7 +20,11 @@ export const ItemList = ({ games }) => {
             className="d-flex"
           >
             <Link to={`/games/${game.id}`} className="game-card-link w-100">
-              <Item {...game} />
+              <Item {...game}>
+                <span className="btn bg-primary primary item-view-btn">
+                  Ver producto
+                </span>
+              </Item>
             </Link>
           </Col>
         ))}

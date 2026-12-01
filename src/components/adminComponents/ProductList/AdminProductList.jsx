@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { FaEdit, FaTrash } from "react-icons/fa";
+import { Form, InputGroup } from "react-bootstrap";
+import { FaEdit, FaSearch, FaTrash } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import {
@@ -58,6 +59,7 @@ const BotonEliminar = styled(BotonAccion)`
 
 export const AdminProductList = () => {
   const [products, setProducts] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
@@ -110,6 +112,24 @@ export const AdminProductList = () => {
       {loading && <Loader label="Cargando videojuegos..." />}
       {error && <p className="error">Error: {error}</p>}
 
+      {!loading && !error && products.length > 0 && (
+        <div className="admin-search-bar">
+          <InputGroup>
+            <InputGroup.Text className="search-icon-box" aria-hidden="true">
+              <FaSearch />
+            </InputGroup.Text>
+            <Form.Control
+              type="text"
+              className="search-input"
+              placeholder="Buscar videojuego por título..."
+              aria-label="Buscar videojuego por título"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </InputGroup>
+        </div>
+      )}
+
       {!loading && !error && !products.length && (
         <p className="admin-empty">
           No hay videojuegos cargados en Firestore todavía.
@@ -118,7 +138,11 @@ export const AdminProductList = () => {
 
       {!loading && products.length > 0 && (
         <div className="admin-products-grid">
-          {products.map((item) => {
+          {products
+            .filter((item) =>
+              item.title?.toLowerCase().includes(searchTerm.toLowerCase())
+            )
+            .map((item) => {
             const finalPrice = getFinalPrice({
               price: Number(item.price || 0),
               discountPercent: Number(item.discountPercent || 0),

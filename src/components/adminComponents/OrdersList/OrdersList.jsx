@@ -52,6 +52,11 @@ export const OrdersList = () => {
               <div className="order-card-top">
                 <div>
                   <span className="order-id">Orden #{order.id}</span>
+                  {(order.username || order.userEmail) && (
+                    <p className="order-date">
+                      Cliente: {order.username || order.userEmail}
+                    </p>
+                  )}
                   <p className="order-date">{formatDate(order.createdAt)}</p>
                 </div>
                 <strong className="order-total">

@@ -15,7 +15,10 @@ export const Perfil = () => {
     <section className="perfil-page">
       <div className="perfil-card">
         <h2>Mi perfil</h2>
-        <p className="perfil-welcome">¡Hola de nuevo, {user?.email}!</p>
+        <p className="perfil-welcome">
+          ¡Hola de nuevo, {user?.username || user?.email}!
+        </p>
+        {user?.username && <p className="perfil-role">{user.email}</p>}
         <p className="perfil-role">
           Rol: <span>{user?.rol}</span>
         </p>

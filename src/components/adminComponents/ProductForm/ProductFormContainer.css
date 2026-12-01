@@ -84,9 +84,17 @@
   margin-top: 0.5rem;
 }
 
-.product-form button[type="submit"] {
-  width: 100%;
+.product-form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   margin-top: 1rem;
+}
+
+.product-form-actions button[type="submit"],
+.product-form-actions .btn {
+  width: 100%;
+  text-align: center;
 }
 
 .error {

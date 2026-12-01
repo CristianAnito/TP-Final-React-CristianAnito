@@ -2,6 +2,7 @@ import { createContext, useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getFinalPrice } from "../utils/price";
 import { createOrder } from "../services/ordersService";
+import { useAuth } from "./AuthContext";
 
 /* -------------------------------------------------------------------------- */
 /*                              CREAMOS CONTEXTO                              */
@@ -26,6 +27,7 @@ export const useCart = () => {
 /* -------------------------------------------------------------------------- */
 export const CartProvider = ({ children }) => {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [cart, setCart] = useState([]);
 
   const isInCart = (item) => {
@@ -68,6 +70,12 @@ export const CartProvider = ({ children }) => {
 
   //Checkout
   const checkout = async () => {
+    if (!user) {
+      alert("Debés iniciar sesión para finalizar tu compra.");
+      navigate("/admin/login");
+      return;
+    }
+
     try {
       const orderItems = cart.map((element) => ({
         id: element.id,
@@ -78,6 +86,9 @@ export const CartProvider = ({ children }) => {
       }));
 
       const orderId = await createOrder({
+        userId: user.uid,
+        userEmail: user.email,
+        username: user.username || "",
         items: orderItems,
         total: getCartTotal(),
       });

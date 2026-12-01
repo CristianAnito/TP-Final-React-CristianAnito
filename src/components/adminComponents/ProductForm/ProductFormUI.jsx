@@ -129,13 +129,21 @@ export const ProductFormUI = ({
           {errors.file && <p className="error">{errors.file}</p>}
         </div>
 
-        <button className="btn bg-primary" type="submit" disabled={loading}>
-          {loading
-            ? "Guardando..."
-            : isEdit
-              ? "Guardar cambios"
-              : "Guardar juego"}
-        </button>
+        <div className="product-form-actions">
+          <button className="btn bg-primary" type="submit" disabled={loading}>
+            {loading
+              ? "Guardando..."
+              : isEdit
+                ? "Guardar cambios"
+                : "Guardar juego"}
+          </button>
+
+          {isEdit && (
+            <Link className="btn btn-secondary" to="/admin/products">
+              Cancelar
+            </Link>
+          )}
+        </div>
 
         {errors.general && <p className="error">{errors.general}</p>}
       </form>
